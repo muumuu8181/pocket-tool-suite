@@ -1,0 +1,17 @@
+{
+  "name": "Pocket Tool Suite",
+  "short_name": "Tool Suite",
+  "description": "A phone-first launcher shell with timer, stopwatch, and calculator.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#f97352",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

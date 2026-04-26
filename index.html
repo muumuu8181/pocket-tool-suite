@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f97352" />
+    <title>Pocket Tool Suite</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient--left"></div>
+    <div class="ambient ambient--right"></div>
+    <div class="shell-wrap">
+      <div class="phone-shell">
+        <header class="status-bar">
+          <div class="status-bar__time" id="status-time">00:00</div>
+          <div class="status-bar__meta">
+            <span class="signal signal--cell"></span>
+            <span class="signal signal--wifi"></span>
+            <span class="signal signal--battery"></span>
+          </div>
+        </header>
+
+        <main class="workspace">
+          <section class="view view--home is-active" data-view="home">
+            <div class="hero-card reveal">
+              <p class="eyebrow">Mobile-ready app shell</p>
+              <h1>Pocket Tool Suite</h1>
+              <p class="hero-copy">
+                A phone-first launcher for small utilities. Three apps are wired in now, and
+                the structure is ready for more.
+              </p>
+              <div class="hero-meta">
+                <span>Static files</span>
+                <span>Responsive</span>
+                <span>PWA-ready</span>
+              </div>
+              <button class="primary-button" type="button" data-open-app="timer">
+                Open focus timer
+              </button>
+            </div>
+
+            <section class="surface-card reveal reveal--delay">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Installed apps</p>
+                  <h2>Launch pad</h2>
+                </div>
+                <div class="badge" id="app-count">03 apps</div>
+              </div>
+              <div class="app-grid" id="app-grid"></div>
+            </section>
+
+            <section class="surface-card surface-card--compact reveal reveal--delay-2">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Extension point</p>
+                  <h2>Add more later</h2>
+                </div>
+              </div>
+              <p class="note">
+                Duplicate an app view, register it in <code>script.js</code>, and it will show up
+                on the launcher and dock.
+              </p>
+            </section>
+          </section>
+
+          <section class="view app-view" data-view="timer">
+            <header class="app-header">
+              <button class="ghost-button" type="button" data-target-view="home">Home</button>
+              <div>
+                <p class="section-kicker">Utility</p>
+                <h2>Timer</h2>
+              </div>
+            </header>
+
+            <div class="app-panel">
+              <div class="timer-ring" id="timer-ring">
+                <div class="timer-ring__inner">
+                  <p class="section-kicker">Countdown</p>
+                  <div class="timer-display" id="timer-display">25:00</div>
+                  <p class="timer-status" id="timer-status">Ready for your next focus block.</p>
+                </div>
+              </div>
+
+              <div class="surface-card surface-card--compact">
+                <div class="time-fields">
+                  <label class="field">
+                    <span>Minutes</span>
+                    <input
+                      id="timer-minutes"
+                      type="number"
+                      inputmode="numeric"
+                      min="0"
+                      max="180"
+                      value="25"
+                    />
+                  </label>
+                  <label class="field">
+                    <span>Seconds</span>
+                    <input
+                      id="timer-seconds"
+                      type="number"
+                      inputmode="numeric"
+                      min="0"
+                      max="59"
+                      value="0"
+                    />
+                  </label>
+                </div>
+
+                <div class="preset-row">
+                  <button class="chip-button" type="button" data-preset-minutes="5">5 min</button>
+                  <button class="chip-button" type="button" data-preset-minutes="15">15 min</button>
+                  <button class="chip-button" type="button" data-preset-minutes="25">25 min</button>
+                  <button class="chip-button" type="button" data-preset-minutes="45">45 min</button>
+                </div>
+
+                <div class="action-row">
+                  <button class="primary-button" id="timer-toggle" type="button">Start</button>
+                  <button class="secondary-button" id="timer-reset" type="button">Reset</button>
+                </div>
+              </div>
+
+              <section class="surface-card save-panel" id="timer-save-panel" hidden>
+                <div class="section-head">
+                  <div>
+                    <p class="section-kicker">Save timer</p>
+                    <h2>Session note</h2>
+                  </div>
+                </div>
+                <p class="save-summary" id="timer-save-summary">00:00 elapsed</p>
+                <label class="memo-field">
+                  <span>Memo</span>
+                  <textarea id="timer-memo" rows="2" placeholder="Optional quick note"></textarea>
+                </label>
+                <div class="action-row">
+                  <button class="primary-button" id="timer-save" type="button">Save</button>
+                  <button class="secondary-button" id="timer-skip-save" type="button">Skip</button>
+                </div>
+              </section>
+
+              <section class="surface-card history-card">
+                <div class="section-head">
+                  <div>
+                    <p class="section-kicker">Saved timer</p>
+                    <h2>History</h2>
+                  </div>
+                  <div class="badge" id="timer-history-count">00 logs</div>
+                </div>
+                <ol class="session-list" id="timer-history"></ol>
+              </section>
+            </div>
+          </section>
+
+          <section class="view app-view" data-view="stopwatch">
+            <header class="app-header">
+              <button class="ghost-button" type="button" data-target-view="home">Home</button>
+              <div>
+                <p class="section-kicker">Utility</p>
+                <h2>Stopwatch</h2>
+              </div>
+            </header>
+
+            <div class="app-panel">
+              <div class="surface-card surface-card--centered">
+                <p class="section-kicker">Elapsed time</p>
+                <div class="stopwatch-display" id="stopwatch-display">00:00.00</div>
+                <div class="action-row">
+                  <button class="primary-button" id="stopwatch-toggle" type="button">Start</button>
+                  <button class="secondary-button" id="stopwatch-lap" type="button">Lap</button>
+                  <button class="secondary-button" id="stopwatch-reset" type="button">Reset</button>
+                </div>
+              </div>
+
+              <section class="surface-card save-panel" id="stopwatch-save-panel" hidden>
+                <div class="section-head">
+                  <div>
+                    <p class="section-kicker">Save stopwatch</p>
+                    <h2>Run note</h2>
+                  </div>
+                </div>
+                <p class="save-summary" id="stopwatch-save-summary">00:00.00 elapsed</p>
+                <label class="memo-field">
+                  <span>Memo</span>
+                  <textarea id="stopwatch-memo" rows="2" placeholder="Optional quick note"></textarea>
+                </label>
+                <div class="action-row">
+                  <button class="primary-button" id="stopwatch-save" type="button">Save</button>
+                  <button class="secondary-button" id="stopwatch-skip-save" type="button">Skip</button>
+                </div>
+              </section>
+
+              <div class="surface-card">
+                <div class="section-head">
+                  <div>
+                    <p class="section-kicker">Session log</p>
+                    <h2>Laps</h2>
+                  </div>
+                </div>
+                <ol class="lap-list" id="lap-list">
+                  <li class="lap-list__empty">Start the stopwatch to record laps.</li>
+                </ol>
+              </div>
+
+              <section class="surface-card history-card">
+                <div class="section-head">
+                  <div>
+                    <p class="section-kicker">Saved stopwatch</p>
+                    <h2>History</h2>
+                  </div>
+                  <div class="badge" id="stopwatch-history-count">00 logs</div>
+                </div>
+                <ol class="session-list" id="stopwatch-history"></ol>
+              </section>
+            </div>
+          </section>
+
+          <section class="view app-view" data-view="calculator">
+            <header class="app-header">
+              <button class="ghost-button" type="button" data-target-view="home">Home</button>
+              <div>
+                <p class="section-kicker">Utility</p>
+                <h2>Calculator</h2>
+              </div>
+            </header>
+
+            <div class="app-panel">
+              <div class="surface-card surface-card--compact">
+                <div class="calculator-screen">
+                  <div class="calculator-screen__expression" id="calculator-expression">
+                    Ready
+                  </div>
+                  <div class="calculator-screen__value" id="calculator-display">0</div>
+                </div>
+
+                <div class="calculator-grid" id="calculator-grid">
+                  <button class="calc-key calc-key--tone" type="button" data-action="clear">AC</button>
+                  <button class="calc-key calc-key--tone" type="button" data-action="sign">+/-</button>
+                  <button class="calc-key calc-key--tone" type="button" data-action="percent">%</button>
+                  <button class="calc-key calc-key--operator" type="button" data-operator="/">/</button>
+
+                  <button class="calc-key" type="button" data-digit="7">7</button>
+                  <button class="calc-key" type="button" data-digit="8">8</button>
+                  <button class="calc-key" type="button" data-digit="9">9</button>
+                  <button class="calc-key calc-key--operator" type="button" data-operator="*">x</button>
+
+                  <button class="calc-key" type="button" data-digit="4">4</button>
+                  <button class="calc-key" type="button" data-digit="5">5</button>
+                  <button class="calc-key" type="button" data-digit="6">6</button>
+                  <button class="calc-key calc-key--operator" type="button" data-operator="-">-</button>
+
+                  <button class="calc-key" type="button" data-digit="1">1</button>
+                  <button class="calc-key" type="button" data-digit="2">2</button>
+                  <button class="calc-key" type="button" data-digit="3">3</button>
+                  <button class="calc-key calc-key--operator" type="button" data-operator="+">+</button>
+
+                  <button class="calc-key calc-key--wide" type="button" data-digit="0">0</button>
+                  <button class="calc-key" type="button" data-action="decimal">.</button>
+                  <button class="calc-key calc-key--accent" type="button" data-operator="=">=</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <nav class="dock" aria-label="Primary">
+          <button class="dock-button is-active" type="button" data-target-view="home">
+            <span>HOME</span>
+          </button>
+          <button class="dock-button" type="button" data-open-app="timer">
+            <span>TIMER</span>
+          </button>
+          <button class="dock-button" type="button" data-open-app="stopwatch">
+            <span>WATCH</span>
+          </button>
+          <button class="dock-button" type="button" data-open-app="calculator">
+            <span>CALC</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </body>
+</html>
